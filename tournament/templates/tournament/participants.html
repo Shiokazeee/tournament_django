@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Участники</title>
+</head>
+<body>
+     <h1>Участники турнира</h1>
+
+    <ul>
+        {% for participant in participants %}
+            <li>{{participant.nickname}} - {{participant.name}}</li>
+        {% empty %}
+            <p>Пока никто не зарегестрировался</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
