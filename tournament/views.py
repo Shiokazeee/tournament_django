@@ -1,7 +1,7 @@
 from idlelib.debugobj_r import remote_object_tree_item
 
 from django.http import HttpResponse, HttpRequest
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from .forms import ParticipantForm
 from .models import Participant
 
@@ -43,5 +43,35 @@ def participants(request: HttpRequest) -> HttpResponse:
     return render(request, 'tournament/participants.html',  {'participants': participants_list})
 
 
+def participant_detail(request: HttpRequest, pk: int) -> HttpResponse:
+    participant = get_object_or_404(Participant, pk=pk)
+
+    return render(request, 'tournament/participant_detail.html', {'participant': participant})
+
+
+def participant_edit(request: HttpRequest, pk: int) -> HttpResponse:
+    participant = get_object_or_404(Participant, pk=pk)
+
+    if request.method == 'POST':
+        form = ParticipantForm(request.POST, instance=participant)
+        if form.is_valid():
+            form.save()
+
+            return redirect('participants')
+    else:
+        form = ParticipantForm(instance=participant)
+
+    return render(request, 'tournament/registration.html', {'form': form})
+
+
 def registration(request: HttpRequest) -> HttpResponse:
-    return render(request, 'tournament/registration.html', {'form': ParticipantForm()})
+    if request.method == 'POST':
+        form = ParticipantForm(request.POST)
+        if form.is_valid():
+            form.save()
+
+            return redirect('participants')
+    else:
+        form = ParticipantForm()
+
+    return render(request, 'tournament/registration.html', {'form': form})

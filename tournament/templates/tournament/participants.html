@@ -9,7 +9,7 @@
 
     <ul>
         {% for participant in participants %}
-            <li>{{participant.nickname}} - {{participant.name}}</li>
+            <li><a href="{% url 'participant_detail' participant.pk %}">{{participant.nickname}}</a> - {{participant.name}}</li>
         {% empty %}
             <p>Пока никто не зарегестрировался</p>
         {% endfor %}
